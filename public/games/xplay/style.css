@@ -1,0 +1,298 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.app {
+    display: flex;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 30px;
+    background-color: #f0f0f0;
+    /* background-image: url('image.png'); */
+    
+}
+
+.scopeHidden {
+    position: relative;
+    width: 600px;
+    height: 120px;
+    background-color: #0c0a0ada;
+    display: flex;
+    align-items: center;
+    justify-content: left; 
+    justify-content: flex-start; 
+    border-radius: 20px;
+    overflow: hidden; 
+    position: relative;
+    /* border: 1px solid black; */
+    
+}
+
+.item {
+    width: 100px;
+    height: 100px;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #333; 
+    border-radius: 10px; 
+    margin-right: 10px; 
+    flex-shrink: 0;
+    transform: translateX(-300%);
+}
+.scopeHidden .item {
+    transform: none; /* Убираем старый transform, он больше не нужен */
+}
+
+.arrow_img {
+    width: 50px;
+}
+
+
+.divider {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 120px;
+    top: 41.3%;
+    width: 2px;
+    background-color: rgb(0, 255, 76);
+    z-index: 10; /* Чтобы разделитель был поверх элементов */
+}
+
+@keyframes scroll-left {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+.title {
+    font-size: 48px;
+    font-family:'Courier New', Courier, monospace
+}
+
+.balance {
+    font-family:'Courier New', Courier, monospace
+}
+
+.btn_start.disabled {
+    /* background-color: gray; */
+    cursor: not-allowed;
+    pointer-events: none; /* Отключает клики */
+}
+
+.front.disabled {
+    background-color: #198f15;
+}
+
+.edge.disabled{
+    background: #166306cc;
+}
+
+/* */
+
+body {
+    font-family: system-ui;
+    background: #fff;
+    text-align: center;
+  }
+  
+  .timer {
+      margin-top: 10px;
+  }
+    
+  .timer > svg {
+      width: 100px;
+      height: 100px;
+  }
+  
+  .timer > svg > circle {
+      fill: none;
+      stroke-opacity: 0.3;
+      stroke: #0d6efd;
+      /* stroke: #b5fd0d; */
+      stroke-width: 10;
+      transform-origin: center center;
+      transform: rotate(-90deg);
+      display: flex;
+      align-items: center;
+  }
+  
+  .timer > svg > circle + circle {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      stroke-linecap: round;
+      stroke-opacity: 1;
+  }
+  
+  .timer.animatable > svg > circle + circle {
+      transition: stroke-dashoffset 0.3s ease;
+  }
+  
+  .timer > svg > text {
+    /* margin-top: px; */
+    font-size: 32px;
+  }
+  
+  .timer > svg > text + text {
+      font-size: 10px;
+  }
+  
+.disabled2 {
+    display: none;
+}
+
+.h2t {
+    /* Стили для позиционирования больше не нужны здесь */
+}
+
+@media (max-width: 700px) {
+    .scopeHidden{
+        width: 300px;
+        height: 120px; /* Оставим высоту для лучшего вида */
+    }
+    .item{
+        width: 100px; /* Оставим ширину для консистентности */
+        height: 100px;
+        font-size: 24px; /* Увеличим шрифт для читаемости */
+    }
+    .divider {
+        height: 80px;
+    }
+
+}
+
+.x0_1 {
+    background-color: #91e720; /* светло-красный */
+    color: #000; /* черный */
+}
+
+.x0_2 {
+    background-color: #ee703e; /* светлый лососевый */
+    color: #fff; /* белый */
+}
+
+.x0_3 {
+    background-color: #FFD700; /* золотой */
+    color: #000; /* черный */
+}
+
+.x1 {
+    background-color: #90EE90; /* светло-зеленый */
+    color: #000; /* черный */
+}
+
+.x5 {
+    background-color: #32CD32; /* зеленый лайм */
+    color: #fff;
+}
+
+.x100 {
+    background-color: #880394; /* синий Доджер */
+    color: #fff;
+}
+
+/* Big Win Animation */
+.big-win-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    display: none; /* Hidden by default */
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 1000;
+    color: #FFD700;
+    font-family: 'Courier New', Courier, monospace;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.big-win-overlay.show {
+    display: flex;
+    opacity: 1;
+}
+
+.big-win-text {
+    font-size: 6vw;
+    font-weight: bold;
+    text-shadow: 0 0 15px #ff00de;
+    animation: scaleUp 1s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+}
+
+.big-win-multiplier {
+    font-size: 10vw;
+    font-weight: bold;
+    text-shadow: 0 0 25px #ff00de;
+    animation: scaleUp 1.2s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+}
+
+@keyframes scaleUp {
+    from {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.bet-controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.bet-input {
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    width: 80px;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.bet-button {
+    padding: 8px 15px;
+    border-radius: 5px;
+    border: none;
+    background-color: #3498db;
+    color: white;
+    cursor: pointer;
+}
+
+/* History */
+.history-container {
+    display: flex;
+    flex-direction: row-reverse; /* Новые элементы будут появляться слева */
+    gap: 8px;
+    height: 40px;
+    margin-bottom: -15px; /* Немного приподнимем над рулеткой */
+    justify-content: center;
+    align-items: center;
+}
+
+.history-item {
+    width: 38px;
+    height: 38px;
+    font-size: 12px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 5px;
+    flex-shrink: 0;
+}
