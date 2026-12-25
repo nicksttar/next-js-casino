@@ -1,42 +1,34 @@
-"use client";
+import Link from "next/link";
+import { Die } from "./Dice";
+import { Sym } from "./Symbols";
+import { X_TILES } from "../../lib/logic.mjs";
+import { Card } from "./Card";
 
-import Link from 'next/link';
+const ART = {
+  "dice-duel": <div className="art-dice"><Die value={6} idle /><Die value={4} idle dark /></div>,
+  triple7: <div className="art-slot">{["bell", "lemon", "cherry"].map((s, i) => (
+    <span key={s} style={{ "--i": i }}><i><Sym id="seven" /><Sym id={s} /><Sym id="star" /><Sym id="seven" /></i></span>))}</div>,
+  xplay: <div className="art-x"><div>{[...X_TILES, ...X_TILES].map((m, i) => <span key={i} className="xt" data-m={m}>x{m}</span>)}</div></div>,
+  aviator: <svg className="art-crash" viewBox="0 0 300 160" aria-hidden="true">
+    <path className="area" d="M0 160V150C120 148 215 118 262 38V160Z" /><path className="line" pathLength="1" d="M0 150C120 148 215 118 262 38" />
+    <g transform="translate(262 38) rotate(-58)"><path className="plane" d="M24 0 4 6-8 24h-7l6-18-13 1-6 7h-5l4-14-4-14h5l6 7 13 1-6-18h7L4-6Z" /></g></svg>,
+  plinko: <svg className="art-pl" viewBox="0 0 220 160" aria-hidden="true">
+    <g>{[0, 1, 2, 3, 4].flatMap((r) => Array.from({ length: r + 3 }, (_, i) => <circle key={`${r}-${i}`} cx={110 + (i - (r + 2) / 2) * 30} cy={26 + r * 28} r="4.500" />))}</g>
+    <circle className="ball" cx="110" cy="10" r="9" /></svg>,
+  mines: <div className="art-mines">{Array.from({ length: 8 }, (_, i) => <span key={i}>{i === 1 || i === 6 ? <Sym id="gem" /> : i === 3 ? <Sym id="bomb" /> : null}</span>)}</div>,
+  ladder: <div className="art-ladder">{[4, 3, 2, 1, 0].map((r) => <span key={r} style={{ "--r": r }} />)}</div>,
+  blackjack: <div className="art-cards"><Card card={{ r: 1, suit: "s" }} /><Card card={{ r: 12, suit: "h" }} /></div>,
+  scratch: <div className="art-scratch">{[5, 100, 100, 2, 100, 1].map((m, i) => <span key={i} data-on={m === 100 || undefined}>{m === 100 ? "x100" : ""}</span>)}</div>,
+  pharaoh: <div className="art-ph"><Sym id="ankh" /><Sym id="pharaoh" /><Sym id="eye" /></div>,
+};
 
-/**
- * Обертка для игровых компонентов, отображающая их в виде карточки-ссылки.
- * @param {object} props - Свойства компонента.
- * @param {string} props.title - Название игры.
- * @param {string} props.description - Описание игры.
- * @param {string} props.href - URL для перехода на страницу игры.
- * @param {string} props.imageUrl - URL изображения для карточки.
- */
-export default function GameWrapper({ title, description, href, imageUrl }) {
+/** Плитка игры в лобби */
+export default function GameWrapper({ slug, title, text }) {
   return (
-    <Link href={href} className="text-decoration-none text-dark game-card-link">
-      <style jsx>{`
-        .game-card-link .card {
-          transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
-          cursor: pointer;
-        }
-        .game-card-link:hover .card {
-          transform: translateY(-5px);
-          box-shadow: 0 0.5rem 1rem rgba(0,0,0,.15) !important;
-        }
-        .card-img-top {
-          height: 180px;
-          object-fit: cover;
-        }
-      `}</style>
-      <div className="card h-100 shadow-sm">
-        {imageUrl && <img src={imageUrl} className="card-img-top" alt={`Изображение для ${title}`} />}
-        <div className="card-body d-flex flex-column p-3">
-          <h5 className="card-title fw-bold">{title}</h5>
-          <p className="card-text text-muted">{description}</p>
-          <span className="btn btn-warning fw-bold w-100 mt-auto">
-            Играть
-          </span>
-        </div>
-      </div>
+    <Link href={`/home/games/${slug}`} className="tile" data-game={slug}>
+      <div className="art" aria-hidden="true">{ART[slug]}</div>
+      <h2>{title}</h2>
+      <p>{text}</p>
     </Link>
   );
 }
